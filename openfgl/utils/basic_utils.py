@@ -109,6 +109,12 @@ def load_client(args, client_id, data, data_dir, message_pool, device):
     elif args.fl_algorithm == "fedgl":
         from openfgl.flcore.fedgl.client import FedGLClient
         return FedGLClient(args, client_id, data, data_dir, message_pool, device)
+    elif args.fl_algorithm == "fedala_s":
+        from openfgl.flcore.fedala_s.client import FedALASClient
+        return FedALASClient(args, client_id, data, data_dir, message_pool, device)
+    elif args.fl_algorithm == "fedala":
+        from openfgl.flcore.fedala.client import FedALAClient
+        return FedALAClient(args, client_id, data, data_dir, message_pool, device)
     
 def load_server(args, global_data, data_dir, message_pool, device):
     """
@@ -181,6 +187,12 @@ def load_server(args, global_data, data_dir, message_pool, device):
     elif args.fl_algorithm == "fedgl":
         from openfgl.flcore.fedgl.server import FedGLServer
         return FedGLServer(args, global_data, data_dir, message_pool, device)
+    elif args.fl_algorithm == "fedala_s":
+        from openfgl.flcore.fedala_s.server import FedALAS_Server
+        return FedALAS_Server(args, global_data, data_dir, message_pool, device)
+    elif args.fl_algorithm == "fedala":
+        from openfgl.flcore.fedala.server import FedALAServer
+        return FedALAServer(args, global_data, data_dir, message_pool, device)
     
 def load_optim(args):
     """
